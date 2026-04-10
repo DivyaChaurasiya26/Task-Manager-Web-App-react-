@@ -1,38 +1,134 @@
-.App {
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #ece8de;
+}
+
+.app {
+  padding: 20px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+h1 {
+  color: #3A345B;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.add-task-card {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+  width: 300px;
+  margin: 20px auto;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background-color: #FC8A2D;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.task-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.card {
+  border-radius: 15px;
+  height: 150px; /* FIXED HEIGHT ALWAYS */
+  width: 150px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.card h3 {
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.card input {
+  color: black;
+}
+.card:hover {
+  transform: scale(1.03);
 }
 
-@keyframes App-logo-spin {
+.card.high {
+  background: #d65ca5;
+  color: white;
+}
+
+.card.medium {
+  background: #de7bd7;
+  color: white;
+}
+
+.card.low {
+  background: #768340;
+  color: white;
+}
+.progress {
+  height: 6px;
+  background: #eee;
+  border-radius: 10px;
+}
+
+.progress div {
+  height: 100%;
+  background: blueviolet;
+}
+
+.expand {
+  margin-top: 10px;
+  animation: slide 0.3s ease;
+}
+.expand-box {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 5px;
+width: 155px;
+  animation: slideDown 0.3s ease;
+}
+@keyframes slideDown {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(-10px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+h2 {
+  text-align: left;
+}
+.delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
 }
